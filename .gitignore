@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------- 环境 / 缓存
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+
+# ---------------------------------------------------------------- 数据库 / 运行时数据
+# 任何 SQLite 数据库 / WAL 都不入库（含本地库、演示库、测试夹具）
+*.db
+*.db-wal
+*.db-shm
+# 根目录 data/（旧版运行时目录）整目录忽略
+/data/
+# backend/data 只保留离线技能库正本；备份 / 日志 / 本地库全部忽略
+backend/data/*
+!backend/data/skills/
+!backend/data/skills/**
+
+# ---------------------------------------------------------------- 测试 / 本地用例（含真实项目数据，不上传）
+backend/tests/
+testcase/
+demo/
+backend/scripts/*_smoke.mjs
+backend/scripts/seed_demo.py
+
+# ---------------------------------------------------------------- 本地留档
+Source/
+# 本地审计 / 临时文档（含真实项目数据，不上传）
+docs/dps-view-audit-2026-12-08.md
+
+# ---------------------------------------------------------------- 构建 / 发布产物
+backend/build/
+backend/dist/
+backend/*.spec
+release/
+deploy/archive/
+deploy/windows/FFXIVStaticParse/
+deploy/windows/FFXIVStaticParse.exe
+deploy/windows/data/
+deploy/windows/FFXIV_StaticParse/
+deploy/windows/FFXIV_StaticParse.exe
+deploy/windows/*.zip
+release_meta.txt
+
+# ---------------------------------------------------------------- 工具
+tools/mingit/
+tools/mingit.zip
+
+# ---------------------------------------------------------------- 演示站构建产物
+/dist/
+

@@ -1,0 +1,56 @@
+name: Deploy web demo
+run-name: Deploy web demo · ${{ github.ref_name }}
+
+# 构建只读静态演示站并发布到 GitHub Pages。
+# 前置（只需做一次）：Settings → Pages → Source 选择「GitHub Actions」。
+# 注意：GITHUB_TOKEN 不能代为创建 Pages 站点（会报 Resource not accessible by
+# integration），所以这里不做 enablement: true，避免工作流因权限问题失败。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web-demo/**"
+      - "backend/static/**"
+      - "backend/data/skills/icons/**"
+      - "scripts/build_demo_site.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build static demo
+        run: python scripts/build_demo_site.py --out dist
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

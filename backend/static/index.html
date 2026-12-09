@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FFXIV固定队工具</title>
+<script>
+/* 尽早套用主题，避免首屏闪烁；最终以 app.js 中的状态为准。 */
+(() => {
+  try {
+    const saved = localStorage.getItem("ffxivsp-theme");
+    const mode = saved === "dark" || saved === "light" ? saved : "auto";
+    const light = window.matchMedia("(prefers-color-scheme: light)").matches;
+    document.documentElement.dataset.theme = mode === "auto" ? (light ? "light" : "dark") : mode;
+  } catch {
+    document.documentElement.dataset.theme = "dark";
+  }
+})();
+</script>
+<link rel="stylesheet" href="/static/app.css">
+<script defer src="/static/vendor/html2canvas.min.js"></script>
+<script defer src="/static/vendor/jspdf.umd.min.js"></script>
+<script defer src="/static/vendor/jszip.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" id="brand">FFXIV<span>固定队工具</span></a>
+  <div class="top-actions">
+    <span id="app-version" class="badge hidden"></span>
+    <span id="api-points" class="badge hidden" title="FFLogs API 本小时剩余点数"></span>
+    <div id="jobs-wrap" class="jobs-wrap hidden">
+      <button id="jobs-chip" type="button" class="badge jobs-chip" title="当前后台任务" aria-haspopup="true" aria-expanded="false"></button>
+      <div id="jobs-menu" class="job-menu hidden" role="menu"></div>
+    </div>
+    <span id="who" class="mode-label hidden"></span>
+    <button id="theme-btn" type="button" class="btn ghost sm" aria-label="主题：跟随系统">🌓</button>
+    <button id="settings-btn" class="btn ghost sm hidden">设置</button>
+    <button id="login-btn" class="btn ghost sm hidden">管理员登录</button>
+    <button id="logout-btn" class="btn ghost sm hidden">退出</button>
+  </div>
+</header>
+<main id="app" class="container"></main>
+<div id="modal-root"></div>
+<div id="toast" class="toast hidden"></div>
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

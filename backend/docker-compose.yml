@@ -1,0 +1,14 @@
+name: ffxivstaticparse
+
+services:
+  ffxivstaticparse:
+    build: .
+    image: ffxivstaticparse:latest
+    container_name: ffxivstaticparse
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    env_file:
+      - .env
