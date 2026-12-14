@@ -22,10 +22,11 @@ FFXIV 固定队的副本进度管理工具。导入 FFLogs 公开报告，管理
 - 数据质量提示：重复分配、超出在队区间等非阻塞提示。
 - 导出：项目数据 JSON 备份；项目页可导出 PDF / PNG / JSON 报告；Electron 版支持全量备份 / 恢复。
 - Electron 桌面端：免安装单文件 exe，内置后端；可选开启网页服务器，让队友用浏览器以游客模式查看公开项目。
+
+- Bot插件：Astrbot独立端，支持通过机器人查询和管理。已完成，使用独立仓库：https://github.com/GhostFIX/astrbot_plugin_ffxiv_staticparse
 ## 计划中功能
 
 - 安全性：HTTPS支持，自检和修补网络安全性漏洞。
-- BOT插件：Astrbot独立端，支持通过机器人查询和管理。
 ## 安装与启动
 
 ### 方式一：Electron 桌面版（推荐）
